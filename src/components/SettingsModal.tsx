@@ -2,8 +2,8 @@ import React, { useRef, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { VIDEO_SERVERS } from '../services/servers';
 import { storage } from '../services/storage';
-import { ThemeColor } from '../types';
-import { Check, Download, Key, Palette, RefreshCw, Server, Trash2, Upload, X } from 'lucide-react';
+import { BandwidthMode, ThemeColor } from '../types';
+import { Check, Download, Key, MonitorPlay, Palette, RefreshCw, Server, Trash2, Upload, Wifi, X, Zap } from 'lucide-react';
 import { cn } from '../utils/cn';
 
 export const SettingsModal: React.FC = () => {
@@ -167,6 +167,80 @@ export const SettingsModal: React.FC = () => {
                   {settings.theme === t.id && <Check className="w-4 h-4 text-cyan-400 shrink-0" />}
                 </button>
               ))}
+            </div>
+          </div>
+
+          {/* Bandwidth Mode (1-3MB/s Optimization) */}
+          <div>
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-400 mb-2">
+              <Zap className="w-4 h-4 text-emerald-400" />
+              <span>Bandwidth Engine (1-3 MB/s Wi-Fi Optimization)</span>
+            </div>
+            <p className="text-xs text-slate-400 mb-3">
+              Optimize image payloads and prioritize adaptive bitrate streaming to ensure smooth playback without buffering even on slow 1-3 MB/s connections.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {[
+                {
+                  id: 'auto',
+                  title: 'Auto Adaptive',
+                  desc: 'Detects connection speed & adapts automatically',
+                },
+                {
+                  id: 'eco',
+                  title: '1-3 MB/s Eco Mode',
+                  desc: '80% lighter images, skips heavy assets',
+                },
+                {
+                  id: 'high',
+                  title: 'Ultra High-Def',
+                  desc: 'Uncompressed 4K posters and original backdrops',
+                },
+              ].map(opt => (
+                <button
+                  key={opt.id}
+                  onClick={() => updateSettings({ bandwidthMode: opt.id as BandwidthMode })}
+                  className={cn(
+                    'p-3 rounded-2xl border text-left transition-all',
+                    settings.bandwidthMode === opt.id
+                      ? 'bg-emerald-950/40 border-emerald-500/60 shadow-lg shadow-emerald-950/40'
+                      : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                  )}
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-xs font-bold text-white">{opt.title}</span>
+                    {settings.bandwidthMode === opt.id && <Check className="w-3.5 h-3.5 text-emerald-400" />}
+                  </div>
+                  <div className="text-[10px] text-slate-400">{opt.desc}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Smart TV & Remote 10-Foot UI Mode */}
+          <div>
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-400 mb-2">
+              <MonitorPlay className="w-4 h-4 text-cyan-400" />
+              <span>Smart TV & Remote Navigation Mode</span>
+            </div>
+            <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center justify-between gap-4">
+              <div>
+                <div className="text-xs font-bold text-white">10-Foot Sofa UI & D-Pad Arrows</div>
+                <div className="text-[11px] text-slate-400 mt-0.5">
+                  Enhances focus rings and enables seamless Arrow Keys / Remote navigation for Smart TVs, game controllers, and big screens.
+                </div>
+              </div>
+              <button
+                onClick={() => updateSettings({ tvMode: !settings.tvMode })}
+                className={cn(
+                  'px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0',
+                  settings.tvMode
+                    ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30'
+                    : 'bg-slate-800 text-slate-400 hover:text-white'
+                )}
+              >
+                {settings.tvMode ? 'ENABLED' : 'DISABLED'}
+              </button>
             </div>
           </div>
 

@@ -78,6 +78,16 @@ h1, h2, h3, h4, .font-display {
   border: 1px solid rgba(56, 189, 248, 0.18);
 }
 
+/* TV Mode Focus Styling for Sofa D-Pad Navigation */
+.tv-mode-active *:focus-visible,
+.tv-mode-active [tabindex="0"]:focus {
+  outline: 4px solid #38bdf8 !important;
+  outline-offset: 4px !important;
+  transform: scale(1.04);
+  transition: transform 0.2s ease, outline 0.2s ease;
+  z-index: 30;
+}
+
 /* Subtle glow animations */
 @keyframes ambientGlow {
   0%, 100% {

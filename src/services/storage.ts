@@ -12,6 +12,8 @@ const DEFAULT_SETTINGS: AppSettings = {
   theme: 'pacific',
   defaultServer: 'videasy',
   customTmdbApiKey: '',
+  bandwidthMode: 'auto',
+  tvMode: false,
   autoPlayNext: true,
   autoSkipIntro: true,
   showAdultContent: false,

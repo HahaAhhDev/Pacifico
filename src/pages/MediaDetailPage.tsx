@@ -4,6 +4,7 @@ import { VideoPlayerView } from '../components/VideoPlayerView';
 import { useApp } from '../context/AppContext';
 import { anilist } from '../services/anilist';
 import { tmdb } from '../services/tmdb';
+import { getSmartBackdropUrl, getSmartPosterUrl } from '../services/network';
 import { AniListMedia, Credits, TMDBMedia, VideoItem } from '../types';
 import {
   Bookmark,
@@ -43,6 +44,7 @@ export const MediaDetailPage: React.FC<MediaDetailPageProps> = ({
     toggleFavorite,
     openTrailer,
     showToast,
+    settings,
   } = useApp();
 
   const [tmdbData, setTmdbData] = useState<TMDBMedia | null>(null);
@@ -119,10 +121,10 @@ export const MediaDetailPage: React.FC<MediaDetailPageProps> = ({
   const rating = isAnime ? (animeData?.averageScore ? animeData.averageScore / 10 : 0) : tmdbData?.vote_average || 0;
   const posterUrl = isAnime
     ? animeData?.coverImage?.large || animeData?.coverImage?.medium || ''
-    : tmdb.getImageUrl(tmdbData?.poster_path, 'w500');
+    : getSmartPosterUrl(tmdbData?.poster_path, settings.bandwidthMode);
   const backdropUrl = isAnime
     ? animeData?.bannerImage || ''
-    : tmdb.getBackdropUrl(tmdbData?.backdrop_path, 'original');
+    : getSmartBackdropUrl(tmdbData?.backdrop_path, settings.bandwidthMode);
   const dateStr = isAnime ? anilist.getYear(animeData || undefined) : (tmdbData?.release_date || tmdbData?.first_air_date || '').substring(0, 4);
   const runtime = isAnime ? `${animeData?.duration || 24} min` : tmdbData?.runtime ? `${tmdbData.runtime} min` : null;
   const genresList = isAnime ? animeData?.genres : tmdbData?.genres?.map(g => g.name);

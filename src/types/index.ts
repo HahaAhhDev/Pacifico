@@ -189,6 +189,7 @@ export interface VideoServer {
   isAdFree: boolean;
   quality: '4K' | '1080p' | 'Auto';
   supportsAnime?: boolean;
+  recommendedForLowBandwidth?: boolean;
   generateUrl: (params: {
     tmdbId?: number | string;
     anilistId?: number | string;
@@ -231,10 +232,14 @@ export interface WatchlistItem {
 // App Settings & Theme
 export type ThemeColor = 'pacific' | 'bioluminescent' | 'coral' | 'abyss' | 'obsidian';
 
+export type BandwidthMode = 'auto' | 'eco' | 'high';
+
 export interface AppSettings {
   theme: ThemeColor;
   defaultServer: string;
   customTmdbApiKey: string;
+  bandwidthMode: BandwidthMode;
+  tvMode: boolean;
   autoPlayNext: boolean;
   autoSkipIntro: boolean;
   showAdultContent: boolean;

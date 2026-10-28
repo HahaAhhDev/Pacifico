@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { cn } from '../utils/cn';
-import { Compass, Film, Heart, Home, Palette, Search, Settings, Tv, Waves } from 'lucide-react';
-import { ThemeColor } from '../types';
+import { Compass, Film, Heart, Home, MonitorPlay, Palette, Search, Settings, Tv, Waves, Wifi, Zap } from 'lucide-react';
+import { BandwidthMode, ThemeColor } from '../types';
+import { isEcoBandwidthActive } from '../services/network';
 
 interface NavbarProps {
   currentPath: string;
@@ -10,9 +11,11 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
-  const { watchlist, setSearchModalOpen, setSettingsModalOpen, settings, updateSettings } = useApp();
+  const { watchlist, setSearchModalOpen, setSettingsModalOpen, settings, updateSettings, showToast } = useApp();
   const [isScrolled, setIsScrolled] = useState(false);
   const [themeDropdownOpen, setThemeDropdownOpen] = useState(false);
+
+  const isEcoActive = isEcoBandwidthActive(settings.bandwidthMode);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,6 +24,28 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const toggleEcoBandwidth = () => {
+    const nextMode: BandwidthMode = settings.bandwidthMode === 'eco' ? 'auto' : 'eco';
+    updateSettings({ bandwidthMode: nextMode });
+    showToast(
+      nextMode === 'eco'
+        ? '1-3 MB/s Data Saver Mode Activated (Lightweight posters & backdrops)'
+        : 'Auto Bandwidth Mode Activated',
+      'success'
+    );
+  };
+
+  const toggleTvMode = () => {
+    const next = !settings.tvMode;
+    updateSettings({ tvMode: next });
+    showToast(
+      next
+        ? 'Smart TV / 10-Foot UI Mode Activated (Enhanced focus & D-pad navigation)'
+        : 'Desktop / Mobile Mode Activated',
+      'info'
+    );
+  };
 
   const navLinks = [
     { label: 'Home', path: '/', icon: Home },
@@ -49,23 +74,20 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        {/* Brand Logo */}
+        {/* Brand Logo with Custom SVG */}
         <button
           onClick={() => onNavigate('/')}
           className="flex items-center gap-2.5 group text-left focus:outline-none"
         >
-          <div className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 to-blue-500 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-400/40 transition-all duration-300 group-hover:scale-105">
-            <div className="w-full h-full bg-[#070e1e] rounded-[10px] flex items-center justify-center">
-              <Waves className="w-5 h-5 text-cyan-400 group-hover:rotate-12 transition-transform duration-300" />
-            </div>
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-xl blur opacity-30 group-hover:opacity-75 transition duration-300 -z-10" />
+          <div className="relative w-10 h-10 rounded-xl overflow-hidden p-0.5 shadow-lg shadow-cyan-500/25 group-hover:shadow-cyan-400/50 transition-all duration-300 group-hover:scale-105 border border-cyan-500/40 bg-[#08142c]">
+            <img src="icon.svg" alt="Pacifico Logo" className="w-full h-full object-contain" />
           </div>
           <div className="flex flex-col">
-            <span className="font-display font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">
+            <span className="font-display font-black text-xl tracking-tight bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">
               PACIFICO
             </span>
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-cyan-400/70 -mt-1">
-              Cinema Hub
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-cyan-400/80 -mt-1">
+              Oceanic Cinema
             </span>
           </div>
         </button>
@@ -99,7 +121,36 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
         </nav>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          {/* Quick Eco Bandwidth Toggle (1-3MB/s) */}
+          <button
+            onClick={toggleEcoBandwidth}
+            className={cn(
+              'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all border shadow-sm select-none',
+              isEcoActive
+                ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-300 shadow-emerald-950/40'
+                : 'bg-slate-900/80 border-slate-700/60 text-slate-400 hover:text-white'
+            )}
+            title="Toggle 1-3MB/s Data Saver Eco Mode (Reduces image payloads by 80%)"
+          >
+            <Zap className={cn('w-3.5 h-3.5', isEcoActive ? 'text-emerald-400 fill-emerald-400' : 'text-slate-400')} />
+            <span className="hidden sm:inline">{isEcoActive ? '1-3 MB/s ECO' : 'Data Mode'}</span>
+          </button>
+
+          {/* TV / 10-Foot Mode Toggle */}
+          <button
+            onClick={toggleTvMode}
+            className={cn(
+              'p-2 rounded-full border transition-all select-none',
+              settings.tvMode
+                ? 'bg-cyan-500/25 border-cyan-400 text-cyan-300 shadow-lg shadow-cyan-500/20'
+                : 'bg-slate-900/80 border-slate-700/60 text-slate-400 hover:text-white'
+            )}
+            title="Toggle TV / D-Pad Remote Navigation Mode"
+          >
+            <MonitorPlay className="w-4 h-4" />
+          </button>
+
           {/* Quick Search Button */}
           <button
             onClick={() => setSearchModalOpen(true)}

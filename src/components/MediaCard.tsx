@@ -2,6 +2,7 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 import { tmdb } from '../services/tmdb';
 import { anilist } from '../services/anilist';
+import { getSmartPosterUrl } from '../services/network';
 import { AniListMedia, TMDBMedia, WatchHistoryItem } from '../types';
 import { Bookmark, Film, Play, Star, Tv, Waves } from 'lucide-react';
 import { cn } from '../utils/cn';
@@ -23,7 +24,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
   seasonNumber,
   episodeNumber,
 }) => {
-  const { isInWatchlist, addToWatchlist, removeFromWatchlist } = useApp();
+  const { isInWatchlist, addToWatchlist, removeFromWatchlist, settings } = useApp();
 
   // Determine media details based on data source
   const isAniList = 'title' in item && typeof item.title === 'object' && item.title !== null && ('romaji' in item.title || 'english' in item.title);
@@ -55,7 +56,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
     const tmdbItem = item as TMDBMedia;
     id = tmdbItem.id;
     title = tmdbItem.title || tmdbItem.name || 'Untitled';
-    posterUrl = tmdb.getImageUrl(tmdbItem.poster_path, 'w500');
+    posterUrl = getSmartPosterUrl(tmdbItem.poster_path, settings.bandwidthMode);
     rating = tmdbItem.vote_average || 0;
     const dateStr = tmdbItem.release_date || tmdbItem.first_air_date;
     year = dateStr ? dateStr.substring(0, 4) : '';
@@ -105,7 +106,14 @@ export const MediaCard: React.FC<MediaCardProps> = ({
   return (
     <div
       onClick={handleCardClick}
-      className="group relative flex flex-col rounded-2xl overflow-hidden bg-slate-900/40 border border-slate-800/80 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-950/40 hover:-translate-y-1.5 cursor-pointer select-none"
+      tabIndex={0}
+      onKeyDown={e => {
+        if (e.key === 'Enter') handleCardClick();
+      }}
+      className={cn(
+        'group relative flex flex-col rounded-2xl overflow-hidden bg-slate-900/40 border border-slate-800/80 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-950/40 hover:-translate-y-1.5 cursor-pointer select-none focus:outline-none focus:ring-4 focus:ring-cyan-400 focus:scale-105',
+        settings.tvMode && 'ring-2 ring-cyan-500/30'
+      )}
     >
       {/* Poster Aspect Ratio Container */}
       <div className="relative aspect-[2/3] w-full overflow-hidden bg-slate-950">
@@ -113,6 +121,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
           src={posterUrl}
           alt={title}
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           onError={e => {
             (e.target as HTMLImageElement).src =

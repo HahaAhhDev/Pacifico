@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Bookmark, Info, Play, Star, Volume2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { tmdb } from '../services/tmdb';
+import { getSmartBackdropUrl, getSmartPosterUrl } from '../services/network';
 import { TMDBMedia } from '../types';
 import { cn } from '../utils/cn';
 
@@ -11,7 +12,7 @@ interface HeroShowcaseProps {
 }
 
 export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ items, onNavigate }) => {
-  const { isInWatchlist, addToWatchlist, removeFromWatchlist, openTrailer } = useApp();
+  const { isInWatchlist, addToWatchlist, removeFromWatchlist, openTrailer, settings } = useApp();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const showcaseItems = items.slice(0, 6);
@@ -33,7 +34,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ items, onNavigate })
   const title = active.title || active.name || 'Untitled';
   const year = (active.release_date || active.first_air_date || '').substring(0, 4);
   const rating = active.vote_average || 0;
-  const backdropUrl = tmdb.getBackdropUrl(active.backdrop_path, 'original');
+  const backdropUrl = getSmartBackdropUrl(active.backdrop_path, settings.bandwidthMode);
   const cardKey = `${resolvedType}-${id}`;
   const inWatchlist = isInWatchlist(cardKey);
 
@@ -50,7 +51,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ items, onNavigate })
         mediaId: id,
         mediaType: resolvedType,
         title,
-        poster: tmdb.getImageUrl(active.poster_path, 'w500'),
+        poster: getSmartPosterUrl(active.poster_path, settings.bandwidthMode),
         backdrop: backdropUrl,
         rating,
         releaseYear: year,

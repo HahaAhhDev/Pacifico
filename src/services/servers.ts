@@ -8,6 +8,7 @@ export const VIDEO_SERVERS: VideoServer[] = [
     description: 'High-speed buffer with auto-next episode and custom player overlay.',
     isAdFree: false,
     quality: '1080p',
+    recommendedForLowBandwidth: true,
     generateUrl: ({ tmdbId, seasonNumber, episodeNumber, mediaType }) => {
       const params = new URLSearchParams({
         color: '38bdf8',
@@ -55,6 +56,7 @@ export const VIDEO_SERVERS: VideoServer[] = [
     description: 'Modern player interface with multi-audio, subtitle tracks and rapid loading.',
     isAdFree: false,
     quality: '4K',
+    recommendedForLowBandwidth: true,
     generateUrl: ({ tmdbId, seasonNumber, episodeNumber, mediaType }) => {
       const params = new URLSearchParams({
         primaryColor: '38bdf8',
@@ -123,6 +125,7 @@ export const VIDEO_SERVERS: VideoServer[] = [
     description: 'Instant playback initiation with automated playlist sequencing.',
     isAdFree: false,
     quality: 'Auto',
+    recommendedForLowBandwidth: true,
     generateUrl: ({ tmdbId, seasonNumber, episodeNumber, mediaType }) => {
       const params = new URLSearchParams({
         autoPlay: 'true',

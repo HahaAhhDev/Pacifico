@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="oceanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="cyanWave" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#67e8f9" />
+    </linearGradient>
+    <linearGradient id="deepBackground" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08142c" />
+      <stop offset="100%" stop-color="#030814" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0284c7" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- Background Shield Rounded Rect -->
+  <rect width="512" height="512" rx="128" fill="url(#deepBackground)" stroke="#0ea5e9" stroke-opacity="0.25" stroke-width="4" />
+
+  <!-- Outer Ambient Radial Ring -->
+  <circle cx="256" cy="256" r="190" stroke="url(#oceanGlow)" stroke-opacity="0.15" stroke-width="3" stroke-dasharray="8 8" />
+
+  <!-- Main Oceanic Wave Stream 1 -->
+  <path d="M96 320 C 140 240, 200 240, 256 300 C 312 360, 372 360, 416 280 C 390 350, 312 380, 256 350 C 200 320, 140 370, 96 320 Z" fill="url(#oceanGlow)" opacity="0.6" />
+
+  <!-- Main Oceanic Wave Stream 2 (Foreground Crest) -->
+  <path d="M96 260 C 150 180, 210 190, 266 240 C 322 290, 370 290, 416 210 C 390 290, 320 320, 266 280 C 210 240, 150 300, 96 260 Z" fill="url(#cyanWave)" filter="url(#glow)" />
+
+  <!-- Central Play & Cinema Glyph -->
+  <g filter="url(#subtleShadow)">
+    <!-- Play Triangle Crest -->
+    <path d="M 224 180 L 334 256 L 224 332 Z" fill="#ffffff" />
+    <path d="M 224 180 L 334 256 L 224 332 Z" fill="url(#cyanWave)" opacity="0.4" />
+  </g>
+
+  <!-- Crest highlight droplet -->
+  <circle cx="360" cy="180" r="12" fill="#67e8f9" filter="url(#glow)" />
+  <circle cx="390" cy="210" r="6" fill="#38bdf8" />
+</svg>

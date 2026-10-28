@@ -11,11 +11,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         {/* Brand & Overview */}
         <div className="flex flex-col gap-3 max-w-sm">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center p-1 text-slate-950 shadow-md shadow-cyan-500/20">
-              <Waves className="w-5 h-5 text-white" />
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg overflow-hidden border border-cyan-500/30 bg-[#08142c] p-0.5 shadow-md shadow-cyan-500/20">
+              <img src="icon.svg" alt="Pacifico" className="w-full h-full object-contain" />
             </div>
-            <span className="font-display font-extrabold text-lg text-white tracking-tight">
+            <span className="font-display font-black text-lg text-white tracking-tight">
               PACIFICO
             </span>
           </div>

@@ -360,6 +360,11 @@ export const VideoPlayerView: React.FC<VideoPlayerViewProps> = ({
               )}
             >
               <span>{server.name}</span>
+              {server.recommendedForLowBandwidth && (
+                <span className="text-[9px] px-1 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-500/30 font-bold">
+                  1-3 MB/s
+                </span>
+              )}
               <span
                 className={cn(
                   'text-[10px] px-1 rounded',

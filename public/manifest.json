@@ -1,0 +1,17 @@
+{
+  "short_name": "Pacifico",
+  "name": "Pacifico — Oceanic Cinema",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "./",
+  "background_color": "#050a14",
+  "theme_color": "#050a14",
+  "display": "standalone",
+  "orientation": "any"
+}
