@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-accent: #38bdf8;
+  --secondary-accent: #0284c7;
+  --bg-gradient: radial-gradient(ellipse at 50% 0%, #081735 0%, #050a14 70%);
+}
+
+[data-theme='bioluminescent'] {
+  --primary-accent: #2dd4bf;
+  --secondary-accent: #059669;
+  --bg-gradient: radial-gradient(ellipse at 50% 0%, #062b25 0%, #03120f 70%);
+}
+
+[data-theme='coral'] {
+  --primary-accent: #fb7185;
+  --secondary-accent: #f59e0b;
+  --bg-gradient: radial-gradient(ellipse at 50% 0%, #2e0d17 0%, #0a0306 70%);
+}
+
+[data-theme='abyss'] {
+  --primary-accent: #34d399;
+  --secondary-accent: #0f766e;
+  --bg-gradient: radial-gradient(ellipse at 50% 0%, #042421 0%, #020f0d 70%);
+}
+
+[data-theme='obsidian'] {
+  --primary-accent: #e2e8f0;
+  --secondary-accent: #64748b;
+  --bg-gradient: radial-gradient(ellipse at 50% 0%, #111827 0%, #000000 70%);
+}
+
+body {
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  background-color: #050a14;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #f1f5f9;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050a14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* Glassmorphic utilities */
+.glass {
+  background: rgba(10, 18, 36, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.glass-strong {
+  background: rgba(7, 14, 28, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+/* Subtle glow animations */
+@keyframes ambientGlow {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.05);
+  }
+}
+
+.animate-ambient-glow {
+  animation: ambientGlow 8s ease-in-out infinite;
+}
